@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>КНИЖКИН КОМПАНЬОН - Робот для обучения чтению</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Comic+Neue:wght@700&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --yellow-light: #FFF9C4;
+            --blue-light: #E3F2FD;
+            --pink: #F48FB1;
+            --blue: #81D4FA;
+            --orange: #FFB74D;
+            --green: #A5D6A7;
+            --red: #EF5350;
+            --purple: #CE93D8;
+            --text-dark: #333333;
+            --text-light: #666666;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background-color: var(--yellow-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Comic Neue', cursive;
+            font-weight: 700;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Шапка */
+        header {
+            background: linear-gradient(135deg, var(--orange) 0%, var(--pink) 50%, var(--blue) 100%);
+            padding: 20px 0;
+            border-bottom: 8px dashed var(--green);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .logo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2.5rem;
+            font-weight: 900;
+            color: white;
+            text-shadow: 3px 3px 0 var(--purple);
+            display: inline-block;
+            transform: rotate(-2deg);
+            letter-spacing: 1px;
+        }
+
+        .logo span:nth-child(1) { color: #FFEB3B; }
+        .logo span:nth-child(2) { color: #4CAF50; }
+        .logo span:nth-child(3) { color: #2196F3; }
+        .logo span:nth-child(4) { color: #FF9800; }
+        .logo span:nth-child(5) { color: #E91E63; }
+        .logo span:nth-child(6) { color: #9C27B0; }
+
+        .hero {
+            padding: 60px 0;
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hero-content {
+            flex: 1;
+            min-width: 300px;
+            padding-right: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: white;
+            text-shadow: 3px 3px 0 var(--red);
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-buttons {
+            margin-top: 30px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 18px 35px;
+            border-radius: 50px;
+            font-weight: 900;
+            font-size: 1.2rem;
+            text-decoration: none;
+            margin-right: 15px;
+            margin-bottom: 15px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            border: none;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .btn-primary {
+            background-color: var(--red);
+            color: white;
+            box-shadow: 0 6px 0 #C62828;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 9px 0 #C62828;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: white;
+            border: 3px solid white;
+        }
+
+        .btn-secondary:hover {
+            background-color: white;
+            color: var(--pink);
+        }
+
+        .robot-display {
+            flex: 1;
+            min-width: 300px;
+            position: relative;
+            text-align: center;
+        }
+
+        .robot-main {
+            width: 350px;
+            max-width: 100%;
+            animation: float 3s ease-in-out infinite;
+        }
+
+        .robot-boy {
+            position: absolute;
+            width: 180px;
+            right: 20px;
+            bottom: 40px;
+            opacity: 0.8;
+            filter: grayscale(30%);
+        }
+
+        .boy-label {
+            position: absolute;
+            bottom: 10px;
+            right: 60px;
+            background-color: var(--blue);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            font-weight: 900;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 0 #0288D1;
+        }
+
+        /* Секция "Как это работает" */
+        .section {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.8rem;
+            margin-bottom: 60px;
+            color: var(--text-dark);
+            position: relative;
+        }
+
+        .section-title:after {
+            content: "";
+            display: block;
+            width: 150px;
+            height: 8px;
+            background-color: var(--orange);
+            margin: 15px auto;
+            border-radius: 4px;
+        }
+
+        .steps {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+        }
+
+        .step {
+            flex: 1;
+            min-width: 250px;
+            max-width: 320px;
+            background-color: white;
+            border-radius: 25px;
+            padding: 40px 25px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 5px solid var(--green);
+        }
+
+        .step:hover {
+            transform: translateY(-10px);
+        }
+
+        .step-icon {
+            font-size: 4rem;
+            margin-bottom: 25px;
+            display: block;
+        }
+
+        .step-1 .step-icon { color: var(--pink); }
+        .step-2 .step-icon { color: var(--blue); }
+        .step-3 .step-icon { color: var(--orange); }
+
+        .step h3 {
+            font-size: 1.8rem;
+            margin-bottom: 15px;
+            color: var(--text-dark);
+        }
+
+        /* Секция преимуществ */
+        .benefits {
+            background-color: var(--blue-light);
+            padding: 80px 0;
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .benefit-item {
+            background-color: white;
+            border-radius: 20px;
+            padding: 30px;
+            display: flex;
+            align-items: flex-start;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+            border-left: 8px solid var(--purple);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-right: 20px;
+            min-width: 60px;
+        }
+
+        .benefit-item:nth-child(1) .benefit-icon { color: var(--orange); }
+        .benefit-item:nth-child(2) .benefit-icon { color: var(--pink); }
+        .benefit-item:nth-child(3) .benefit-icon { color: var(--green); }
+        .benefit-item:nth-child(4) .benefit-icon { color: var(--blue); }
+        .benefit-item:nth-child(5) .benefit-icon { color: var(--red); }
+        .benefit-item:nth-child(6) .benefit-icon { color: var(--purple); }
+
+        .benefit-text h3 {
+            font-size: 1.4rem;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+        }
+
+        /* Секция выбора робота */
+        .robots-selection {
+            padding: 80px 0;
+            background-color: white;
+        }
+
+        .robots-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .robot-card {
+            flex: 1;
+            min-width: 300px;
+            max-width: 450px;
+            border-radius: 30px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+        }
+
+        .robot-card:hover {
+            transform: scale(1.03);
+        }
+
+        .robot-card.girl {
+            background: linear-gradient(to bottom right, var(--pink), #F8BBD0);
+            border: 8px solid #F06292;
+        }
+
+        .robot-card.boy {
+            background: linear-gradient(to bottom right, var(--blue), #B3E5FC);
+            border: 8px solid #29B6F6;
+        }
+
+        .robot-image {
+            width: 250px;
+            height: 250px;
+            margin: 0 auto 25px;
+            background-color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 6rem;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .robot-card.girl .robot-image {
+            color: var(--pink);
+            border: 5px solid var(--pink);
+        }
+
+        .robot-card.boy .robot-image {
+            color: var(--blue);
+            border: 5px solid var(--blue);
+        }
+
+        .robot-card h3 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: white;
+            text-shadow: 2px 2px 0 rgba(0,0,0,0.1);
+        }
+
+        .robot-features {
+            list-style: none;
+            margin-bottom: 30px;
+            text-align: left;
+        }
+
+        .robot-features li {
+            padding: 10px 0;
+            color: white;
+            font-size: 1.1rem;
+            border-bottom: 1px dashed rgba(255,255,255,0.3);
+        }
+
+        .robot-features li:before {
+            content: "✓ ";
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .robot-btn {
+            background-color: white;
+            color: var(--text-dark);
+            padding: 15px 40px;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .robot-card.girl .robot-btn {
+            color: var(--pink);
+        }
+
+        .robot-card.boy .robot-btn {
+            color: var(--blue);
+        }
+
+        .robot-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+        }
+
+        .robots-note {
+            text-align: center;
+            font-style: italic;
+            color: var(--text-light);
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            background-color: #FFF9C4;
+            padding: 20px;
+            border-radius: 15px;
+            border: 3px dashed var(--orange);
+        }
+
+        /* Форма заказа */
+        .order-section {
+            background-color: var(--green);
+            padding: 80px 0;
+        }
+
+        .order-container {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 50px;
+        }
+
+        .order-info {
+            flex: 1;
+            min-width: 300px;
+            color: #1B5E20;
+        }
+
+        .order-info h2 {
+            font-size: 2.8rem;
+            margin-bottom: 20px;
+            color: #1B5E20;
+        }
+
+        .order-info p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+        }
+
+        .guarantee {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .guarantee i {
+            font-size: 2rem;
+            margin-right: 15px;
+            color: #1B5E20;
+        }
+
+        .order-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 700;
+            color: var(--text-dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 15px;
+            border: 3px solid var(--green);
+            border-radius: 15px;
+            font-size: 1.1rem;
+            font-family: 'Nunito', sans-serif;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--orange);
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .checkbox-group input {
+            margin-right: 10px;
+            margin-top: 5px;
+        }
+
+        .submit-btn {
+            width: 100%;
+            padding: 20px;
+            background: linear-gradient(to right, var(--orange), var(--red));
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 900;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        /* Подвал */
+        footer {
+            background-color: var(--text-dark);
+            color: white;
+            padding: 50px 0 30px;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .footer-logo {
+            font-family: 'Comic Neue', cursive;
+            font-size: 2rem;
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        .footer-slogan {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: var(--orange);
+            font-style: italic;
+        }
+
+        .footer-contacts {
+            text-align: left;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 50px;
+            height: 50px;
+            background-color: white;
+            color: var(--text-dark);
+            border-radius: 50%;
+            font-size: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1);
+        }
+
+        .copyright {
+            padding-top: 30px;
+            border-top: 1px solid #555;
+            color: #aaa;
+        }
+
+        /* Модальное окно для видео */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 30px;
+            border-radius: 20px;
+            max-width: 800px;
+            width: 90%;
+            position: relative;
+            animation: modalAppear 0.3s ease;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 2rem;
+            color: var(--text-dark);
+            cursor: pointer;
+            background: none;
+            border: none;
+        }
+
+        .video-placeholder {
+            width: 100%;
+            height: 400px;
+            background-color: #f0f0f0;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            color: var(--text-light);
+            margin-bottom: 20px;
+        }
+
+        .video-placeholder p {
+            font-size: 1.5rem;
+            color: var(--text-light);
+        }
+
+        /* Анимации */
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        @keyframes modalAppear {
+            from { opacity: 0; transform: scale(0.8); }
+            to { opacity: 1; transform: scale(1); }
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-content {
+                padding-right: 0;
+                margin-bottom: 40px;
+            }
+            
+            .robot-boy {
+                position: relative;
+                right: auto;
+                bottom: auto;
+                width: 150px;
+                margin-top: 20px;
+            }
+            
+            .boy-label {
+                right: auto;
+                left: 50%;
+                transform: translateX(-50%);
+                bottom: -10px;
+            }
+            
+            .section-title {
+                font-size: 2.2rem;
+            }
+            
+            .robot-card {
+                min-width: 100%;
+            }
+            
+            .footer-content {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .footer-contacts {
+                text-align: center;
+                margin-top: 20px;
+            }
+            
+            .btn {
+                display: block;
+                width: 100%;
+                margin-right: 0;
+                margin-bottom: 15px;
+            }
+        }
+         .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            padding: 15px 25px;
+            border-radius: 10px;
+            color: white;
+            font-weight: bold;
+            z-index: 1001;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            transform: translateX(120%);
+            transition: transform 0.3s ease;
+            max-width: 350px;
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .notification.success {
+            background-color: #4CAF50;
+            border-left: 5px solid #2E7D32;
+        }
+        
+        .notification.error {
+            background-color: #f44336;
+            border-left: 5px solid #c62828;
+        }
+        
+        .notification.warning {
+            background-color: #ff9800;
+            border-left: 5px solid #ef6c00;
+        }
+        
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: white;
+            animation: spin 1s ease-in-out infinite;
+            margin-right: 10px;
+        }
+        
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+        
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <!-- Шапка -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span>К</span><span>Н</span><span>И</span><span>Ж</span><span>К</span><span>И</span>Н КОМПАНЬОН
+            </div>
+        </div>
+        
+        <div class="container hero">
+            <div class="hero-content">
+                <h1>Волшебный робот, который влюбит вашего ребенка в чтение!</h1>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" id="watchVideoBtn">
+                        <i class="fas fa-play-circle"></i> Смотреть видео-приветствие!
+                    </button>
+                    <a href="#robots" class="btn btn-secondary">
+                        <i class="fas fa-robot"></i> Выбрать помощника
+                    </a>
+                </div>
+            </div>
+            <div class="robot-display">
+                <div class="robot-main">
+                    <!-- Здесь будет изображение робота-девочки -->
+                    <div style="width: 350px; height: 350px; background: linear-gradient(to bottom, #F48FB1, #F8BBD0); border-radius: 50%; border: 15px solid white; box-shadow: 0 15px 30px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 8rem; color: white;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                </div>
+                <div class="robot-boy">
+                    <!-- Здесь будет изображение робота-мальчика -->
+                    <div style="width: 180px; height: 180px; background: linear-gradient(to bottom, #81D4FA, #B3E5FC); border-radius: 50%; border: 10px solid white; box-shadow: 0 10px 20px rgba(0,0,0,0.2); display: flex; align-items: center; justify-content: center; font-size: 4rem; color: white;">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="boy-label">Есть и помощник-мальчик!</div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Секция "Как это работает" -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title">Чтение становится любимой игрой!</h2>
+            <div class="steps">
+                <div class="step step-1">
+                    <div class="step-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Выбери друга</h3>
+                    <p>Веселую робо-девочку Лизу или энергичного робо-мальчика Макса. Оба станут лучшими книжными друзьями!</p>
+                </div>
+                <div class="step step-2">
+                    <div class="step-icon">
+                        <i class="fas fa-tablet-alt"></i>
+                    </div>
+                    <h3>Настрой программу</h3>
+                    <p>Укажи возраст ребенка в приложении. Робот сам подстроится под уровень развития и интересы!</p>
+                </div>
+                <div class="step step-3">
+                    <div class="step-icon">
+                        <i class="fas fa-gift"></i>
+                    </div>
+                    <h3>Играй и получай сюрпризы!</h3>
+                    <p>После каждой прочитанной истории родители могут положить в секретный отсек маленький подарок для мотивации!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция преимуществ -->
+    <section class="benefits">
+        <div class="container">
+            <h2 class="section-title">Почему это нужно именно вам?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Борется с цифровой зависимостью</h3>
+                        <p>Через тактильный контакт с реальной книгой, а не экраном. Развивает живое воображение.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-user-friends"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Подстройка под возраст</h3>
+                        <p>Разные сценарии игр для малышей (3-4), дошкольников (5-6) и младших школьников (7-8).</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Все литературные жанры</h3>
+                        <p>Сказки, стихи, рассказы о природе, приключения — база регулярно пополняется новыми историями.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-check-circle"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Мягкая коррекция ошибок</h3>
+                        <p>Робот дружелюбно поправляет ошибки в чтении, создавая атмосферу поддержки, а не критики.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-gamepad"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Современная методика</h3>
+                        <p>Основано на принципе «Обучение через игру» (Edutainment). Доказанная эффективность.</p>
+                    </div>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">
+                        <i class="fas fa-hands-helping"></i>
+                    </div>
+                    <div class="benefit-text">
+                        <h3>Помощь родителям</h3>
+                        <p>Экономит ваше время, превращая сложный процесс обучения чтению в увлекательное приключение.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Секция выбора робота -->
+    <section class="robots-selection" id="robots">
+        <div class="container">
+            <h2 class="section-title">Кто будет первым книжным другом?</h2>
+            <div class="robots-container">
+                <div class="robot-card girl">
+                    <div class="robot-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Лиза</h3>
+                    <ul class="robot-features">
+                        <li>Добрая и заботливая</li>
+                        <li>Любит сказки и музыку</li>
+                        <li>Отлично объясняет буквы</li>
+                        <li>Голос - мягкий и мелодичный</li>
+                        <li>Любит стихи и загадки</li>
+                    </ul>
+                    <button class="robot-btn" data-robot="girl">Выбираю Лизу!</button>
+                </div>
+                <div class="robot-card boy">
+                    <div class="robot-image">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h3>Макс</h3>
+                    <ul class="robot-features">
+                        <li>Энергичный и весёлый</li>
+                        <li>Знает всё про динозавров и космос</li>
+                        <li>Мастер игровых викторин</li>
+                        <li>Голос - бодрый и задорный</li>
+                        <li>Любит приключенческие истории</li>
+                    </ul>
+                    <button class="robot-btn" data-robot="boy">Выбираю Макса!</button>
+                </div>
+            </div>
+            <div class="robots-note">
+                <p><i class="fas fa-info-circle"></i> Оба робота обладают одинаковыми обучающими функциями. Разница — в характере, темах для общения и голосе! Выбирайте того, кто больше понравится вашему ребенку.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Форма заказа -->
+    <section class="order-section">
+        <div class="container order-container">
+            <div class="order-info">
+                <h2>Оставьте заявку, чтобы узнать подробности!</h2>
+                <p>Первая партия роботов скоро поступит в продажу. Оставьте свои контакты, и мы сообщим вам о старте продаж и специальных условиях для первых покупателей!</p>
+                
+                <div class="guarantee">
+                    <i class="fas fa-shield-alt"></i>
+                    <div>
+                        <h3>Экологично и безопасно</h3>
+                        <p>Робот сделан из экологичного картона и безопасных материалов. Работает от батареек.</p>
+                    </div>
+                </div>
+                
+                <div class="guarantee">
+                    <i class="fas fa-shipping-fast"></i>
+                    <div>
+                        <h3>Быстрая доставка</h3>
+                        <p>Доставка по всей стране. Отправляем заказы в день оформления.</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="order-form">
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label for="name">Ваше имя</label>
+                        <input type="text" id="name" class="form-control" placeholder="Например, Анна" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Ваш телефон</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="+375 (--) 123-45-67" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Ваш email</label>
+                        <input type="email" id="email" class="form-control" placeholder="anna@example.com" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="robot">Выберите робота</label>
+                        <select id="robot" class="form-control" required>
+                            <option value="">-- Сделайте выбор --</option>
+                            <option value="girl">Робот-девочка Лиза</option>
+                            <option value="boy">Робот-мальчик Макс</option>
+                            <option value="both">Оба робота</option>
+                            <option value="not_decided">Еще не решил(а)</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="agreement" required>
+                            <label for="agreement">Я согласен(а) на обработку персональных данных и получение информации о старте продаж</label>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="submit-btn">Узнать подробности и оформить предзаказ!</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Подвал -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div>
+                    <div class="footer-logo">КНИЖКИН КОМПАНЬОН</div>
+                    <div class="footer-slogan">Чтение — самое большое приключение!</div>
+                </div>
+                
+                <div class="footer-contacts">
+                    <p><i class="fas fa-envelope"></i> info@knizhkin-companion.ru</p>
+                    <p><i class="fas fa-phone"></i> +375 (44) 501-02-52</p>
+                    <p><i class="fas fa-map-marker-alt"></i> Доставка по всей Беларуси</p>
+                </div>
+            </div>
+            
+            <div class="social-icons">
+                <a href="#"><i class="fab fa-vk"></i></a>
+                <a href="#"><i class="fab fa-telegram"></i></a>
+                <a href="#"><i class="fab fa-youtube"></i></a>
+                <a href="#"><i class="fab fa-instagram"></i></a>
+            </div>
+            
+            <div class="copyright">
+                <p>© Книжкин Компаньон, 2026. Волшебный робот для обучения чтению через игру.</p>
+                <p>Проект в стадии разработки. Все изображения носят иллюстративный характер.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для видео -->
+    <div class="modal" id="videoModal">
+        <div class="modal-content">
+            <button class="close-modal" id="closeModal">&times;</button>
+            <h2 style="margin-bottom: 20px; color: var(--text-dark);">Приветствие от робота Лизы!</h2>
+            
+            <!-- Здесь будет встроено видео -->
+            <div class="video-placeholder">
+                <div style="text-align: center;">
+                    <i class="fas fa-video" style="font-size: 5rem; color: var(--text-light); margin-bottom: 20px;"></i>
+                    <p>Здесь будет размещено видео-приветствие</p>
+                    <p style="font-size: 1rem; margin-top: 10px;">Вы сможете загрузить своё видео после создания</p>
+                </div>
+            </div>
+            
+            <p style="text-align: center; color: var(--text-light);">После создания видео, вы можете встроить его сюда, заменив этот блок на iframe с YouTube или Vimeo.</p>
+        </div>
+    </div>
+
+  <script>
+        // Конфигурация Telegram бота
+        const TELEGRAM_BOT_TOKEN = '8494618960:AAH5Mi1jyIhtolI2awnrXIMO9-0wUr1UCgM';
+        const TELEGRAM_CHAT_ID = '5851266632';
+        const TELEGRAM_API_URL = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
+
+        // Функция для показа уведомлений
+        function showNotification(message, type = 'success') {
+            const notification = document.createElement('div');
+            notification.className = `notification ${type}`;
+            notification.innerHTML = `
+                <div style="display: flex; align-items: center;">
+                    <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : 'fa-info-circle'}"></i>
+                    <span style="margin-left: 10px;">${message}</span>
+                </div>
+            `;
+            
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.classList.add('show');
+            }, 10);
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    document.body.removeChild(notification);
+                }, 300);
+            }, 5000);
+        }
+
+        // Открытие модального окна с видео
+        document.getElementById('watchVideoBtn').addEventListener('click', function() {
+            document.getElementById('videoModal').style.display = 'flex';
+        });
+        
+        // Закрытие модального окна
+        document.getElementById('closeModal').addEventListener('click', function() {
+            document.getElementById('videoModal').style.display = 'none';
+        });
+        
+        // Закрытие модального окна при клике вне его
+        document.getElementById('videoModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                document.getElementById('videoModal').style.display = 'none';
+            }
+        });
+        
+        // Обработка выбора робота
+        document.querySelectorAll('.robot-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                const robotType = this.getAttribute('data-robot');
+                const robotName = robotType === 'girl' ? 'Лизу' : 'Макса';
+                
+                // Прокрутка к форме
+                document.querySelector('.order-section').scrollIntoView({ behavior: 'smooth' });
+                
+                // Установка выбора в форме
+                document.getElementById('robot').value = robotType;
+                
+                // Фокус на поле имени
+                document.getElementById('name').focus();
+                
+                // Уведомление вместо alert
+                showNotification(`Отлично! Вы выбрали ${robotName}. Теперь заполните форму, и мы сообщим вам о старте продаж!`, 'success');
+            });
+        });
+        
+        // Обработка формы
+        document.getElementById('orderForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            // Получаем данные формы
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const robot = document.getElementById('robot').value;
+            const agreement = document.getElementById('agreement').checked;
+            
+            // Валидация
+            if (!name || !phone || !email || !robot || !agreement) {
+                showNotification('Пожалуйста, заполните все поля и согласитесь с условиями!', 'error');
+                return;
+            }
+            
+            // Определяем название выбранного робота
+            let robotName;
+            switch(robot) {
+                case 'girl': robotName = 'робота-девочку Лизу'; break;
+                case 'boy': robotName = 'робота-мальчика Макса'; break;
+                case 'both': robotName = 'обоих роботов'; break;
+                default: robotName = 'робота';
+            }
+            
+            // Блокируем кнопку отправки
+            const submitBtn = this.querySelector('.submit-btn');
+            const originalBtnText = submitBtn.innerHTML;
+            submitBtn.innerHTML = '<span class="loading"></span> Отправка...';
+            submitBtn.disabled = true;
+            
+            try {
+                // Формируем текст сообщения для Telegram
+                const message = `🎉 *Новая заявка с сайта Книжкин Компаньон!*
+                
+👤 *Имя:* ${name}
+📞 *Телефон:* ${phone}
+📧 *Email:* ${email}
+🤖 *Выбранный робот:* ${robotName}
+🕐 *Время:* ${new Date().toLocaleString('ru-RU')}
+                
+🚀 *Не забудьте связаться с клиентом!*`;
+                
+                // Отправляем запрос к Telegram API
+                const response = await fetch(TELEGRAM_API_URL, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        chat_id: TELEGRAM_CHAT_ID,
+                        text: message,
+                        parse_mode: 'Markdown',
+                        disable_notification: false
+                    })
+                });
+                
+                const result = await response.json();
+                
+                if (result.ok) {
+                    // Показываем сообщение об успехе
+                    showNotification(`Спасибо, ${name}! Ваша заявка на ${robotName} принята. Мы свяжемся с вами в ближайшее время!`, 'success');
+                    
+                    // Очищаем форму
+                    this.reset();
+                    
+                    // Прокрутка к верху страницы
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                    
+                    // Дополнительно: отправляем копию клиенту на email (в реальном проекте)
+                    console.log('Заявка успешно отправлена в Telegram:', result);
+                } else {
+                    throw new Error(result.description || 'Ошибка отправки');
+                }
+                
+            } catch (error) {
+                console.error('Ошибка при отправке формы:', error);
+                showNotification('Произошла ошибка при отправке формы. Пожалуйста, попробуйте еще раз или свяжитесь с нами по телефону.', 'error');
+                
+                // Также можно показать кнопку для связи через Telegram
+                const telegramLink = `https://t.me/${TELEGRAM_CHAT_ID}`;
+                console.log('Свяжитесь с нами в Telegram:', telegramLink);
+            } finally {
+                // Восстанавливаем кнопку
+                submitBtn.innerHTML = originalBtnText;
+                submitBtn.disabled = false;
+            }
+        });
+        
+        // Плавная прокрутка для якорных ссылок
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if (targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+       
+        // Проверка email
+        document.getElementById('email').addEventListener('blur', function() {
+            const email = this.value.trim();
+            if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+                showNotification('Пожалуйста, введите корректный email адрес', 'warning');
+            }
+        });
+
+        // Автоматическое скрытие уведомления при клике
+        document.addEventListener('click', function(e) {
+            if (e.target.closest('.notification')) {
+                const notification = e.target.closest('.notification');
+                notification.classList.remove('show');
+                setTimeout(() => {
+                    if (notification.parentNode) {
+                        notification.parentNode.removeChild(notification);
+                    }
+                }, 300);
+            }
+        });
+    </script>
+</body>
+</html>
